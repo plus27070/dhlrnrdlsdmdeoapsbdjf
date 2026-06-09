@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>외국인 응대 매뉴얼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --olive:       #6B7A3E;
+  --olive-dark:  #4A5429;
+  --olive-deep:  #2E3418;
+  --olive-light: #A8B56A;
+  --olive-pale:  #E8EDD4;
+  --olive-mist:  #F4F6EC;
+  --white:       #FFFFFF;
+  --ink:         #1E2010;
+  --ink-mid:     #4A4E38;
+  --ink-faint:   #7A7E62;
+  --border:      rgba(107,122,62,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--olive-deep);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 17px;
+  color: var(--olive-pale);
+  letter-spacing: 0.03em;
+}
+.logo span {
+  display: inline-block;
+  width: 7px; height: 7px;
+  background: var(--olive-light);
+  border-radius: 50%;
+  margin-right: 10px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--olive-deep);
+  padding: 56px 2rem 52px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 28px,
+    rgba(255,255,255,0.025) 28px,
+    rgba(255,255,255,0.025) 29px
+  );
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--olive-light);
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(26px, 5vw, 40px);
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+.hero-sub {
+  font-size: 14px;
+  color: rgba(232,237,212,0.65);
+  line-height: 1.7;
+}
+.hero-flags {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 24px;
+}
+.hero-flag {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 24px;
+  padding: 5px 14px;
+  font-size: 13px;
+  color: var(--olive-pale);
+}
+
+/* ── CONTROLS ── */
+.controls-wrap {
+  background: var(--olive-mist);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  position: sticky;
+  top: 64px;
+  z-index: 99;
+}
+.ctrl-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+}
+.pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-size: 13px;
+  color: var(--ink-mid);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.pill:hover { border-color: var(--olive); color: var(--olive-dark); }
+.pill.active {
+  background: var(--olive);
+  color: var(--white);
+  border-color: var(--olive);
+  font-weight: 500;
+}
+.divider-v {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 1.5rem 80px;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 500;
+  margin: 32px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-label:first-child { margin-top: 0; }
+
+.cards { display: flex; flex-direction: column; gap: 8px; }
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.card:hover {
+  border-color: var(--olive-light);
+  box-shadow: 0 2px 12px rgba(107,122,62,0.1);
+}
+.card.playing {
+  background: var(--olive-pale);
+  border-color: var(--olive);
+  box-shadow: 0 2px 16px rgba(107,122,62,0.15);
+}
+.card-text { flex: 1; min-width: 0; }
+.card-ko {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-translated {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.card.playing .card-translated { color: var(--olive-dark); font-weight: 500; }
+
+.play-btn {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--olive-mist);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--olive);
+  transition: all 0.15s;
+}
+.card:hover .play-btn {
+  background: var(--olive-pale);
+  border-color: var(--olive-light);
+}
+.card.playing .play-btn {
+  background: var(--olive);
+  border-color: var(--olive-dark);
+  color: var(--white);
+}
+
+/* play icon SVG */
+.icon-play { display: block; }
+.icon-pause { display: none; }
+.card.playing .icon-play { display: none; }
+.card.playing .icon-pause { display: block; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--olive-deep);
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+  color: rgba(232,237,212,0.45);
+  letter-spacing: 0.04em;
+}
+
+/* ── NO-SUPPORT BANNER ── */
+.no-support {
+  display: none;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  background: #fff3cd;
+  border: 1px solid #ffe08a;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #7a5c00;
+}
+
+@media (max-width: 600px) {
+  header { height: 56px; }
+  .controls-wrap { top: 56px; }
+  .hero { padding: 40px 1.25rem 36px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span></span>외국인 응대 매뉴얼</div>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">Waxing Studio · Staff Guide</p>
+  <h1>외국인 응대 매뉴얼</h1>
+  <p class="hero-sub">문장을 클릭하면 여성 목소리로 바로 읽어드립니다</p>
+  <div class="hero-flags">
+    <span class="hero-flag">🇬🇧 English</span>
+    <span class="hero-flag">🇯🇵 日本語</span>
+    <span class="hero-flag">🇨🇳 中文</span>
+  </div>
+</section>
+
+<div class="controls-wrap">
+  <span class="ctrl-label">언어</span>
+  <div class="pill-group" id="lang-pills">
+    <button class="pill active" data-lang="en" onclick="setLang('en', this)">🇬🇧 English</button>
+    <button class="pill" data-lang="ja" onclick="setLang('ja', this)">🇯🇵 日本語</button>
+    <button class="pill" data-lang="zh" onclick="setLang('zh', this)">🇨🇳 中文</button>
+  </div>
+  <div class="divider-v"></div>
+  <span class="ctrl-label">카테고리</span>
+  <div class="pill-group" id="cat-pills">
+    <button class="pill active" data-cat="discount" onclick="setCat('discount', this)">할인·제품</button>
+    <button class="pill" data-cat="during"   onclick="setCat('during', this)">시술 중</button>
+    <button class="pill" data-cat="eyebrow"  onclick="setCat('eyebrow', this)">눈썹 시술</button>
+    <button class="pill" data-cat="aftercare" onclick="setCat('aftercare', this)">주의사항</button>
+    <button class="pill" data-cat="payment"  onclick="setCat('payment', this)">결제</button>
+  </div>
+</div>
+
+<main>
+  <div class="no-support" id="noSupport">이 브라우저는 음성 합성을 지원하지 않습니다.</div>
+  <div id="phrase-list"></div>
+</main>
+
+<footer>© 외국인 응대 매뉴얼 · 왁싱 스튜디오</footer>
+
+<script>
+const DATA = {
+  discount: {
+    label: "할인 안내",
+    items: [
+      { ko: "왁싱 시술 20% 할인해드립니다.", en: "We offer 20% OFF on waxing services!", ja: "ワックス脱毛施術が20％OFFです！", zh: "脱毛服务可享受8折优惠！" },
+      { ko: "오늘 인그로운 케어 제품 20% 할인해드려요!", en: "Enjoy 20% OFF on ingrown care products today!", ja: "本日は埋没毛ケア製品が20％OFFです！", zh: "今日埋毛护理产品可享受8折优惠！" },
+      { ko: "오늘 손가락 왁싱 무료로 해드려요.", en: "Finger waxing is FREE today!", ja: "本日は指のワックス脱毛が無料です！", zh: "今天手指脱毛免费！" },
+    ]
+  },
+  product: {
+    label: "제품 안내",
+    items: [
+      { ko: "이 제품은 인그로운 헤어 예방에 도움을 줘요.", en: "This product helps prevent ingrown hairs.", ja: "この製品は埋没毛の予防に役立ちます。", zh: "这款产品有助于预防埋毛。" },
+      { ko: "자극받은 피부 진정에 좋아요.", en: "Helps soothe irritated skin.", ja: "刺激を受けた肌を落ち着かせます。", zh: "有助于舒缓受刺激的肌肤。" },
+      { ko: "민감한 피부에도 사용 가능해요.", en: "Great for sensitive skin.", ja: "敏感肌の方にもお使いいただけます。", zh: "敏感肌也可以使用。" },
+      { ko: "꾸준히 사용하면 더 효과적이에요.", en: "Apply daily for the best results.", ja: "継続して使用するとより効果的です。", zh: "坚持使用效果更佳。" },
+      { ko: "왁싱이나 면도 후 사용을 추천드려요.", en: "Please use after waxing or shaving.", ja: "ワックス脱毛やシェービング後のご使用をおすすめします。", zh: "建议在脱毛或剃毛后使用。" },
+      { ko: "붉은기와 트러블 완화에 도움을 줘요.", en: "Helps reduce redness and bumps.", ja: "赤みや肌トラブルの軽減に役立ちます。", zh: "有助于减轻泛红和小疹子。" },
+    ]
+  },
+  during: {
+    label: "시술 중",
+    items: [
+      { ko: "왁스가 조금 뜨거울 수 있어요.", en: "The wax may feel a little hot.", ja: "ワックスが少し熱く感じる場合があります。", zh: "蜡可能会有一点热。" },
+      { ko: "너무 뜨거우시면 바로 말씀해주세요!", en: "Let me know if the temperature feels too hot.", ja: "熱すぎると感じたらすぐにお知らせください。", zh: "如果觉得太热，请马上告诉我。" },
+      { ko: "지금 떼어낼게요~ 하나 둘 셋!", en: "I'm removing the wax now — 1, 2, 3!", ja: "今から取りますね。1、2、3！", zh: "现在要撕下来了，1、2、3！" },
+      { ko: "턱 조금만 들어주세요~", en: "Please lift your chin slightly.", ja: "あごを少し上げてください。", zh: "请稍微抬一下下巴。" },
+      { ko: "이쪽으로 살짝 봐주세요~", en: "Please turn your face this way.", ja: "こちらを向いてください。", zh: "请稍微转向这边。" },
+      { ko: "잠시 눈 감아주세요.", en: "Please keep your eyes closed for a moment.", ja: "少しの間、目を閉じてください。", zh: "请暂时闭上眼睛。" },
+      { ko: "팔에 힘 조금만 빼주세요~", en: "Please try to relax your arm.", ja: "腕の力を少し抜いてください。", zh: "请放松一下手臂。" },
+      { ko: "잠깐 따끔할 수 있어요.", en: "It may sting for a second.", ja: "少しチクッとするかもしれません。", zh: "可能会有一点刺痛感。" },
+      { ko: "지금 진정겔 발라드릴게요.", en: "I'm applying soothing gel now.", ja: "今から鎮静ジェルを塗ります。", zh: "现在为您涂抹舒缓凝胶。" },
+      { ko: "거의 끝났어요.", en: "Almost done.", ja: "もうすぐ終わります。", zh: "快结束了。" },
+      { ko: "관리 다 끝났습니다. 앞쪽에서 결제 도와드릴게요.", en: "We're all done! I'll help you with payment at the front.", ja: "施術が終わりました。フロントでお会計をご案内いたします。", zh: "护理全部结束了，请到前台为您办理结账。" },
+      { ko: "피부가 엄청 매끈해졌네요.", en: "Smooth skin feels so nice, right?", ja: "とてもツルツルになりましたね！", zh: "皮肤变得非常光滑了！" },
+    ]
+  },
+  eyebrow: {
+    label: "눈썹 시술",
+    items: [
+      { ko: "모양 확인해보시고 말씀해주세요.", en: "Please check the shape and let me know what you think.", ja: "形をご確認いただき、ご感想をお聞かせください。", zh: "请确认一下形状，并告诉我您的想法。" },
+      { ko: "자연스럽고 깔끔하게 정리해드릴게요.", en: "I'll make it look natural and clean.", ja: "自然で綺麗な仕上がりにいたします。", zh: "我会帮您修整得自然又干净。" },
+      { ko: "오늘은 눈썹 부위 메이크업은 피해 주세요.", en: "Please avoid makeup on the eyebrow area today.", ja: "本日は眉周りのメイクをお控えください。", zh: "今天请避免在眉毛部位化妆。" },
+    ]
+  },
+  aftercare: {
+    label: "주의사항",
+    items: [
+      { ko: "오늘 시술 부위는 만지거나 긁지 말아주세요.", en: "Please do not touch or scratch the treated area.", ja: "本日は施術部位を触ったり掻いたりしないでください。", zh: "今天请不要触摸或抓挠护理部位。" },
+      { ko: "시술 부위 보습 잘 해주세요.", en: "Keep the area clean and moisturized.", ja: "施術部位を清潔に保ち、しっかり保湿してください。", zh: "请保持护理部位清洁并做好保湿。" },
+      { ko: "시술 후 직사광선은 피해 주세요.", en: "Avoid direct sunlight after treatment.", ja: "施術後は直射日光を避けてください。", zh: "护理后请避免阳光直射。" },
+      { ko: "3일 후부터 가볍게 각질 관리해주세요.", en: "Exfoliate gently after 3 days.", ja: "3日後からやさしく角質ケアをしてください。", zh: "3天后可轻柔去角质。" },
+      { ko: "붉은기는 자연스러운 현상이며 곧 가라앉아요.", en: "Redness is normal and should calm down soon.", ja: "赤みは自然な反応で、すぐに落ち着きます。", zh: "发红属于正常现象，很快会消退。" },
+      { ko: "몇 시간 정도 피부가 예민할 수 있어요.", en: "Your skin may feel sensitive for a few hours.", ja: "数時間ほど肌が敏感になる場合があります。", zh: "皮肤可能会在数小时内比较敏感。" },
+      { ko: "왁싱 후에는 보습이 정말 중요해요.", en: "Moisturizing is very important after waxing.", ja: "ワックス脱毛後は保湿がとても重要です。", zh: "脱毛后保湿非常重要。" },
+    ]
+  },
+  payment: {
+    label: "결제",
+    items: [
+      { ko: "카드 결제 진행 중입니다. 잠시만 기다려 주세요.", en: "Your card payment is being processed. Please wait a moment.", ja: "カード決済を処理中です。少々お待ちください。", zh: "正在处理您的刷卡付款，请稍候。" },
+      { ko: "카드 외에 네이버페이/애플페이로도 결제 가능합니다.", en: "You can also pay with Naver Pay or Apple Pay.", ja: "カード以外に、Naver PayやApple Payでもお支払いいただけます。", zh: "除银行卡外，也支持Naver Pay和Apple Pay付款。" },
+      { ko: "결제가 완료되었습니다. 영수증은 문자로 보내드릴까요?", en: "Your payment has been completed. Would you like us to send the receipt by text message?", ja: "お支払いが完了しました。領収書をSMSでお送りしましょうか？", zh: "付款已完成，需要将收据发送到您的手机短信吗？" },
+      { ko: "결제해 주셔서 감사합니다. 다음 방문도 기대하겠습니다.", en: "Thank you for your payment. We look forward to seeing you again on your next visit.", ja: "ご利用いただきありがとうございました。またのご来店をお待ちしております。", zh: "感谢您的光临，期待您的再次到来。" },
+    ]
+  }
+};
+
+const LANG_CODE = { en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' };
+let currentLang = 'en';
+let currentCat  = 'discount';
+let playingCard = null;
+
+if (!window.speechSynthesis) {
+  document.getElementById('noSupport').style.display = 'block';
+}
+
+function getFemaleVoice(lang) {
+  const voices = speechSynthesis.getVoices();
+  const code = LANG_CODE[lang].split('-')[0];
+  const pool = voices.filter(v => v.lang.startsWith(code));
+  return pool.find(v => /female|woman|zira|samantha|kyoko|ting|mei|xiao|google/i.test(v.name))
+      || pool[0] || null;
+}
+
+function speak(text, cardEl) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  if (playingCard) { playingCard.classList.remove('playing'); }
+  if (playingCard === cardEl) { playingCard = null; return; }
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = LANG_CODE[currentLang];
+  utter.rate = 0.9;
+  utter.pitch = 1.1;
+  const v = getFemaleVoice(currentLang);
+  if (v) utter.voice = v;
+
+  cardEl.classList.add('playing');
+  playingCard = cardEl;
+
+  utter.onend = utter.onerror = () => {
+    cardEl.classList.remove('playing');
+    if (playingCard === cardEl) playingCard = null;
+  };
+  speechSynthesis.speak(utter);
+}
+
+function renderSection() {
+  const list = document.getElementById('phrase-list');
+  list.innerHTML = '';
+  const keys = currentCat === 'discount' ? ['discount','product'] : [currentCat];
+  keys.forEach(key => {
+    const sec = DATA[key]; if (!sec) return;
+    const lbl = document.createElement('div');
+    lbl.className = 'section-label';
+    lbl.textContent = sec.label;
+    list.appendChild(lbl);
+    const grid = document.createElement('div');
+    grid.className = 'cards';
+    sec.items.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.setAttribute('role','button');
+      card.setAttribute('tabindex','0');
+      card.setAttribute('aria-label', item[currentLang]);
+      card.innerHTML = `
+        <div class="card-text">
+          <div class="card-ko">${item.ko}</div>
+          <div class="card-translated">${item[currentLang]}</div>
+        </div>
+        <div class="play-btn" aria-hidden="true">
+          <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </div>`;
+      card.onclick = () => speak(item[currentLang], card);
+      card.onkeydown = e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); speak(item[currentLang], card); } };
+      grid.appendChild(card);
+    });
+    list.appendChild(grid);
+  });
+}
+
+function setLang(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll('#lang-pills .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  if (playingCard) { speechSynthesis.cancel(); playingCard.classList.remove('playing'); playingCard = null; }
+  renderSection();
+}
+
+function setCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('#cat-pills .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  if (playingCard) { speechSynthesis.cancel(); playingCard.classList.remove('playing'); playingCard = null; }
+  renderSection();
+}
+
+speechSynthesis.getVoices();
+speechSynthesis.onvoiceschanged = () => {};
+renderSection();
+</script>
+</body>
+</html>
